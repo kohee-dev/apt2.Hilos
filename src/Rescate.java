@@ -1,20 +1,54 @@
+import java.util.List;
 
+public class Rescate extends Thread {
 
-  public class Rescate implements Runnable {
+    private int id;
+    private int tiempo;       // tiempo de espera entre rescates
+    private Barco barco;      // referencia al barco compartido
 
-    private Barco barco;
-    private Balsa balsa;
-
-    public Rescate(Barco barco, Balsa balsa) {
+    // Constructor
+    public Rescate(int id, int tiempo, Barco barco) {
+        this.id = id;
+        this.tiempo = tiempo;
         this.barco = barco;
-        this.balsa = balsa;
+    }
+
+    Rescate(Barco barco, Balsa b) {
+        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+    }
+
+    // Getters (opcionales)
+    public int getIdBalsa() {
+        return id;
+    }
+
+    public int getTiempo() {
+        return tiempo;
     }
 
     @Override
     public void run() {
-        // Lógica de rescate se implementará después
+
+        System.out.println("Balsa " + id + " empezando rescate...");
+
+        // Mientras queden pasajeros en el barco
+        while (barco.hayPasajeros()) {
+
+            // Rescatar siguiendo prioridades
+            Pasajero p = barco.rescatarPasajero();
+
+            if (p != null) {
+                System.out.println("Balsa " + id + " rescata -> " + p.toString());
+            }
+
+            // Simula el tiempo de rescate
+            try {
+                Thread.sleep(tiempo);  // puedes usar getTiempo() si prefieres
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+            }
+        }
+
+        System.out.println("Balsa " + id + " ha terminado su trabajo.");
     }
 }
-
-    
-
