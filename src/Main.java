@@ -21,6 +21,14 @@ for (; id <= 352; id++) pasajeros.add(new Pasajero(id, 4));
 
         //Completar Codigo
         Barco barco = new Barco(pasajeros);
+        List<Balsa> balsas = List.of(
+    new Balsa(1, 500),   // Acasta (0.5s)
+    new Balsa(2, 1000),  // Banff (1s)
+    new Balsa(3, 2000),  // Cadiz (2s)
+    new Balsa(4, 4000),  // Deimos (4s)
+    new Balsa(5, 8000)   // Expedición (8s)
+);
+
 
 
     }
