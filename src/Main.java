@@ -20,6 +20,9 @@ for (; id <= 270; id++) pasajeros.add(new Pasajero(id, 3));
 for (; id <= 352; id++) pasajeros.add(new Pasajero(id, 4));
 
         //Completar Codigo
+        Barco barco = new Barco(pasajeros);
+
 
     }
+    
 }

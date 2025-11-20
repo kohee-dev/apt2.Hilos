@@ -31,4 +31,5 @@ public class Pasajero {
                 ", prioridad='" + prioridad + '\'' +
                 '}';
     }
+    
 }
