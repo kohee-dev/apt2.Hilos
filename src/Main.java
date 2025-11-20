@@ -32,19 +32,24 @@ public class Main {
 
         // 2. Crear el barco con todos los pasajeros
         Barco barco = new Barco(listaPasajeros);
+        Balsa acasta = new Balsa("Acasta", 1, 500);
+Balsa banff = new Balsa("Banff", 2, 1000);
+Balsa cadiz = new Balsa("Cadiz", 3, 2000);
+Balsa deimos = new Balsa("Deimos", 4, 4000);
+Balsa expedicion = new Balsa("Expedicion", 5, 8000);
 
         // 3. Crear las balsas (threads)
-        Rescate acasta = new Rescate(1, 500, barco);
-        Rescate banff = new Rescate(2, 1000, barco);
-        Rescate cadiz = new Rescate(3, 2000, barco);
-        Rescate deimos = new Rescate(4, 4000, barco);
-        Rescate expedicion = new Rescate(5, 8000, barco);
+      Rescate r1 = new Rescate(acasta, barco);
+Rescate r2 = new Rescate(banff, barco);
+Rescate r3 = new Rescate(cadiz, barco);
+Rescate r4 = new Rescate(deimos, barco);
+Rescate r5 = new Rescate(expedicion, barco);
 
         // 4. Iniciar las balsas
-        acasta.start();
-        banff.start();
-        cadiz.start();
-        deimos.start();
-        expedicion.start();
+       r1.start();
+r2.start();
+r3.start();
+r4.start();
+r5.start();
     }
 }
