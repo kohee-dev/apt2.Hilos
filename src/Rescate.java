@@ -1,8 +1,20 @@
-public class Rescate implements Runnable{
 
-    public Rescate(){}
+
+  public class Rescate implements Runnable {
+
+    private Barco barco;
+    private Balsa balsa;
+
+    public Rescate(Barco barco, Balsa balsa) {
+        this.barco = barco;
+        this.balsa = balsa;
+    }
+
     @Override
     public void run() {
-        while(true){}
+        // Lógica de rescate se implementará después
     }
 }
+
+    
+
