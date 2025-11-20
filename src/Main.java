@@ -27,8 +27,13 @@ for (; id <= 352; id++) pasajeros.add(new Pasajero(id, 4));
     new Balsa(3, 2000),  // Cadiz (2s)
     new Balsa(4, 4000),  // Deimos (4s)
     new Balsa(5, 8000)   // Expedición (8s)
+               
 );
 
+for (Balsa b : balsas) {
+    Thread t = new Thread(new Rescate(barco, b));
+    t.start();
+}
 
 
     }
