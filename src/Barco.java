@@ -1,16 +1,20 @@
 import java.util.ArrayList;
 import java.util.List;
+import java.util.concurrent.Semaphore;
 
 public class Barco {
 
-    private final List<Pasajero> pasajeros = new ArrayList<>();
+    private final List<Pasajero> pasajerosBarco = new ArrayList<>();
 
-    public Barco(List<Pasajero> pasajeros) {
-        this.pasajeros.addAll(pasajeros);
+    public Barco(List<Pasajero> pasajerosBarco) {
+        this.pasajerosBarco.addAll(pasajerosBarco);
     }
 
     public boolean hayPasajeros(){
-        return !pasajeros.isEmpty();
+        return !pasajerosBarco.isEmpty();
     }
 
+    public List<Pasajero> getPasajerosBarco() {
+        return pasajerosBarco;
+    }
 }
