@@ -1,5 +1,5 @@
-public class Pasajero {
-
+import java.util.*;
+class Pasajero {
     private int id;
     private int prioridad;
 
@@ -8,27 +8,6 @@ public class Pasajero {
         this.prioridad = prioridad;
     }
 
-    public int getId() {
-        return id;
-    }
-
-    public void setId(int id) {
-        this.id = id;
-    }
-
-    public int getPrioridad() {
-        return prioridad;
-    }
-
-    public void setPrioridad(int prioridad) {
-        this.prioridad = prioridad;
-    }
-
-    @Override
-    public String toString() {
-        return "Pasajero{" +
-                "id='" + id + '\'' +
-                ", prioridad='" + prioridad + '\'' +
-                '}';
-    }
+    public int getId() { return id; }
+    public int getPrioridad() { return prioridad; }
 }
