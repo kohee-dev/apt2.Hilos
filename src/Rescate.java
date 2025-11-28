@@ -74,6 +74,7 @@ public class Rescate implements Runnable {
                 System.out.print("ID:" + p.getId() + "(P" + p.getPrioridad() + ") \n");
 
             }
+
             System.out.println("");
 
         }
