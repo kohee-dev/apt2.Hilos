@@ -8,15 +8,15 @@ public class Balsa extends Thread {
     private final int capacidad;
     private final long tiempoRescateMs;
     private final List<Pasajero> colaCompartida;
+    private final Semaphore semaforo;  // ✅ Semáforo compartido
 
-
-    private final Semaphore semaforos = new Semaphore(1);
-
-    public Balsa(String nombre, int capacidad, long tiempoRescateMs, List<Pasajero> colaCompartida) {
+    public Balsa(String nombre, int capacidad, long tiempoRescateMs,
+                 List<Pasajero> colaCompartida, Semaphore semaforo) {
         this.nombre = nombre;
         this.capacidad = capacidad;
         this.tiempoRescateMs = tiempoRescateMs;
         this.colaCompartida = colaCompartida;
+        this.semaforo = semaforo;
     }
 
     @Override
@@ -27,7 +27,7 @@ public class Balsa extends Thread {
             List<Pasajero> rescatadosEnViaje = new ArrayList<>();
 
             try {
-                semaforos.acquire();
+                semaforo.acquire();  // 🔒 ENTRA ZONA CRÍTICA
 
                 for (int i = 0; i < capacidad && !colaCompartida.isEmpty(); i++) {
                     rescatadosEnViaje.add(colaCompartida.remove(0));
@@ -37,7 +37,7 @@ public class Balsa extends Thread {
                 Thread.currentThread().interrupt();
                 break;
             } finally {
-                semaforos.release();
+                semaforo.release(); // 🔓 SALE ZONA CRÍTICA
             }
 
             if (rescatadosEnViaje.isEmpty()) {
@@ -45,11 +45,13 @@ public class Balsa extends Thread {
             }
 
             if (rescatadosEnViaje.size() == capacidad) {
-                System.out.println("La balsa " + nombre + " está llena, los pasajeros rescatados son: "
-                        + idsToString(rescatadosEnViaje));
+                System.out.println("La balsa " + nombre +
+                        " está llena, los pasajeros rescatados son: " +
+                        idsToString(rescatadosEnViaje));
             } else {
-                System.out.println("Es el último viaje de la barca " + nombre + ", los pasajeros rescatados son: "
-                        + idsToString(rescatadosEnViaje));
+                System.out.println("Es el último viaje de la barca " + nombre +
+                        ", los pasajeros rescatados son: " +
+                        idsToString(rescatadosEnViaje));
             }
 
             try {
