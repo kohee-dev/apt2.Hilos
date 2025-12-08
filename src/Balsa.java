@@ -27,7 +27,7 @@ public class Balsa extends Thread {
             List<Pasajero> rescatadosEnViaje = new ArrayList<>();
 
             try {
-                semaforo.acquire();  // 🔒 ENTRA ZONA CRÍTICA
+                semaforo.acquire();
 
                 for (int i = 0; i < capacidad && !colaCompartida.isEmpty(); i++) {
                     rescatadosEnViaje.add(colaCompartida.remove(0));
@@ -37,7 +37,7 @@ public class Balsa extends Thread {
                 Thread.currentThread().interrupt();
                 break;
             } finally {
-                semaforo.release(); // 🔓 SALE ZONA CRÍTICA
+                semaforo.release();
             }
 
             if (rescatadosEnViaje.isEmpty()) {
