@@ -8,7 +8,7 @@ public class Balsa extends Thread {
     private final int capacidad;
     private final long tiempoRescateMs;
     private final List<Pasajero> colaCompartida;
-    private final Semaphore semaforo;  // ✅ Semáforo compartido
+    private final Semaphore semaforo;
 
     public Balsa(String nombre, int capacidad, long tiempoRescateMs,
                  List<Pasajero> colaCompartida, Semaphore semaforo) {
