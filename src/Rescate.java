@@ -1,22 +1,24 @@
-import java.util.Collections;
 import java.util.List;
+import java.util.concurrent.Semaphore;
 
 public class Rescate implements Runnable {
 
     private final List<Pasajero> colaPrioridad;
+    private final Semaphore semaforo;
 
     public Rescate(List<Pasajero> pasajerosOrdenadosPorPrioridad) {
-
-        this.colaPrioridad = Collections.synchronizedList(pasajerosOrdenadosPorPrioridad);
+        this.colaPrioridad = pasajerosOrdenadosPorPrioridad;
+        this.semaforo = new Semaphore(1);
     }
 
     @Override
     public void run() {
-        Balsa acasta = new Balsa("Acasta", 1, 500, colaPrioridad);
-        Balsa banff  = new Balsa("Banff", 2, 1000, colaPrioridad);
-        Balsa cadiz  = new Balsa("Cadiz", 3, 2000, colaPrioridad);
-        Balsa deimos = new Balsa("Deimos", 4, 4000, colaPrioridad);
-        Balsa exped  = new Balsa("Expedición", 5, 8000, colaPrioridad);
+
+        Balsa acasta = new Balsa("Acasta", 1, 500, colaPrioridad, semaforo);
+        Balsa banff  = new Balsa("Banff", 2, 1000, colaPrioridad, semaforo);
+        Balsa cadiz  = new Balsa("Cadiz", 3, 2000, colaPrioridad, semaforo);
+        Balsa deimos = new Balsa("Deimos", 4, 4000, colaPrioridad, semaforo);
+        Balsa exped  = new Balsa("Expedición", 5, 8000, colaPrioridad, semaforo);
 
         acasta.start();
         banff.start();
