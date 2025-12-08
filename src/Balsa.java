@@ -1,5 +1,6 @@
 import java.util.ArrayList;
 import java.util.List;
+import java.util.concurrent.Semaphore;
 
 public class Balsa extends Thread {
 
@@ -7,6 +8,9 @@ public class Balsa extends Thread {
     private final int capacidad;
     private final long tiempoRescateMs;
     private final List<Pasajero> colaCompartida;
+
+
+    private final Semaphore semaforos = new Semaphore(1);
 
     public Balsa(String nombre, int capacidad, long tiempoRescateMs, List<Pasajero> colaCompartida) {
         this.nombre = nombre;
@@ -19,29 +23,34 @@ public class Balsa extends Thread {
     public void run() {
 
         while (true) {
+
             List<Pasajero> rescatadosEnViaje = new ArrayList<>();
 
+            try {
+                semaforos.acquire();
 
-            synchronized (colaCompartida) {
                 for (int i = 0; i < capacidad && !colaCompartida.isEmpty(); i++) {
                     rescatadosEnViaje.add(colaCompartida.remove(0));
                 }
+
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+                break;
+            } finally {
+                semaforos.release();
             }
 
-
             if (rescatadosEnViaje.isEmpty()) {
-
                 break;
             }
 
-
             if (rescatadosEnViaje.size() == capacidad) {
-                System.out.println("La balsa "+nombre+" esta llena, los pasajeros rescatados son:" + idsToString(rescatadosEnViaje));
+                System.out.println("La balsa " + nombre + " está llena, los pasajeros rescatados son: "
+                        + idsToString(rescatadosEnViaje));
             } else {
-
-                System.out.println("Es el último viaje de la barca "+nombre+", los pasajeros recatados son:" + idsToString(rescatadosEnViaje));
+                System.out.println("Es el último viaje de la barca " + nombre + ", los pasajeros rescatados son: "
+                        + idsToString(rescatadosEnViaje));
             }
-
 
             try {
                 Thread.sleep(tiempoRescateMs);
@@ -51,7 +60,7 @@ public class Balsa extends Thread {
             }
         }
 
-        System.out.println("La balsa "+nombre+" ha terminado");
+        System.out.println("La balsa " + nombre + " ha terminado");
     }
 
     private String idsToString(List<Pasajero> lista) {
