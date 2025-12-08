@@ -62,7 +62,7 @@ public class Balsa extends Thread {
             }
         }
 
-        System.out.println("La balsa " + nombre + " ha terminado");
+        System.out.println("La balsa " + nombre + " ha terminado.");
     }
 
     private String idsToString(List<Pasajero> lista) {
